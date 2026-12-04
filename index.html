@@ -30,14 +30,14 @@
 
 .sidebar-text {
     position: fixed;
-    background-color: #171717;
+    background-color: transparent;
     left: -150;
     width: 196px;
     transition: background-color 0.3s ease, left 0.3s ease;
 }
 #sidebar-about{
     position: fixed;
-    background-color: #171717;
+    background-color: transparent;
     left: -150;
     width: 196px;
     transition: background-color 0.3s ease, left 0.3s ease;
@@ -97,14 +97,14 @@
         height: 150vh;
         width: 100vw;
         left: 0px;
-        bottom: -200vh;
+        bottom: -175vh;
         z-index: 10;
         transition: bottom 1s cubic-bezier(0.2, 0, 0.1, 1);
     }
     .triangle {
         background-color: orangered;
         width: 100vw;
-        height: 25vw;
+        height: 30vh;
           clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
           z-index: 11;
           position: fixed;
@@ -118,7 +118,7 @@
          clip-path: polygon(50% 0%, 0% 50%, 0% 100%, 100% 100%, 100% 50%);
           z-index: 11;
           position: fixed;
-          bottom: -200vh;
+          bottom: -175vh;
           left: 32vw;
           transition: bottom 1s cubic-bezier(0.2, 0, 0.1, 1);
 
@@ -145,20 +145,9 @@
 <h1 style="color: white; text-align: center; font-family: 'Press Start 2P'; font-weight: 400; font-style: normal; font-size: 80px ; position: relative; top: 48px; overflow-x: hidden;" >THEGMPROJECT</h1>
 <p style="color: white; text-align: left; font-family: 'monospace'; font-style: normal; font-size: 36px; position: relative; top: 20px; left: 72px; overflow-x: hidden;"> Ehaan Arif's passion project.</p>
 </div>
-<script>
-    const aboutme = document.getElementById('sidebar-about');
-        aboutme.addEventListener('click', function(event) {
-            event.preventDefault(); 
-            
-            const slide = document.querySelector('.slide');
-            const triangle = document.querySelector('.triangle');
-            const triangle2 = document.querySelector('.triangle2');
-            slide.style.bottom = '150vh';
-            triangle.style.bottom = '250vh';
-            triangle2.style.bottom = '150vh';
-
-        })
-    
-  </script>
+<script type="module">
+    import { initAboutLink } from './script.js';
+    initAboutLink();
+</script>
 </body>
 </html>
