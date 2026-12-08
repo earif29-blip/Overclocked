@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+	<style>
+		html, body {
+			background-color: #000;
+			color: white;
+			overflow-x: clip;
+		}
+		.hover-zone:hover ~ .sidebar, .sidebar:hover {
+			transform: translateX(170px);
+		}
+		.sidebar:hover ~ .mainstuff {
+			transform: translateX(170px);
+		}
+		.sidebar {
+			position: fixed;
+			top: 0;
+			left: -170px;
+			width: 200px;
+			height: 100vh;
+			padding: 20px;
+			box-sizing: border-box;
+			background-color: #171717;
+			border-right: 4px solid white;
+			color: white;
+			font-family: 'Press Start 2P';
+			z-index: 20000;
+			transition: transform 0.3s ease;
+		}
+		.sidebar a {
+			position: absolute;
+			left: 0;
+			width: 196px;
+			color: white;
+			display: inline-block;
+			text-decoration: none;
+			transition: background-color 0.3s ease;
+		}
+		.sidebar a:hover {
+			background-color: #585858;
+		}
+		.sidebar a p {
+			padding-left: 20px;
+		}
+		.sidebar-text { top: 20px; }
+		#sidebar-about { top: 68px; }
+		#sidebar-roadmap { top: 116px; }
+		#sidebar-journey { top: 164px; }
+		#sidebar-reflection { top: 212px; }
+		.mainstuff {
+			overflow-x: hidden;
+			color: white;
+			min-height: 90vh;
+			transition: transform 0.3s ease;
+		}
+		.mainstuff h1, .mainstuff h2 {
+			color: white;
+			text-align: center;
+			font-family: 'Press Start 2P';
+			font-weight: 400;
+			position: relative;
+			top: 48px;
+			overflow-wrap: anywhere;
+		}
+		.mainstuff h1 { font-size: 64px; }
+		.mainstuff h2 { font-size: 32px; }
+		.slide {
+			background-color: orangered;
+			position: fixed;
+			height: 150vh;
+			width: 100vw;
+			left: 0;
+			bottom: -175vh;
+			z-index: 10;
+			transition: bottom 1s cubic-bezier(0.2, 0, 0.1, 1);
+		}
+		.triangle {
+			background-color: orangered;
+			width: 100vw;
+			height: 30vh;
+			clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+			z-index: 11;
+			position: fixed;
+			bottom: -25vh;
+			transition: bottom 1s cubic-bezier(0.2, 0, 0.1, 1);
+		}
+		.triangle2 {
+			background-color: orange;
+			width: 36vw;
+			height: 150vh;
+			clip-path: polygon(50% 0%, 0% 50%, 0% 100%, 100% 100%, 100% 50%);
+			z-index: 11;
+			position: fixed;
+			bottom: -175vh;
+			left: 32vw;
+			transition: bottom 1s cubic-bezier(0.2, 0, 0.1, 1);
+		}
+		@media (max-width: 600px) {
+			.mainstuff h1 { font-size: 36px; }
+			.mainstuff h2 { font-size: 24px; }
+		}
+	</style>
+	<title>Journey | THEGMPROJECT</title>
+</head>
+<body>
+	<div class="hover-zone"></div>
+	<nav class="sidebar" aria-label="Main navigation">
+		<a href="index.html" class="sidebar-text"><p>home</p></a>
+		<a href="about.html" id="sidebar-about"><p>about me</p></a>
+		<a href="roadmap.html" id="sidebar-roadmap"><p>roadmap</p></a>
+		<a href="journey.html" id="sidebar-journey"><p>journey</p></a>
+		<a href="reflection.html" id="sidebar-reflection"><p>reflection</p></a>
+	</nav>
+	<div class="slide"></div>
+	<div class="triangle"></div>
+	<div class="triangle2"></div>
+	<main class="mainstuff">
+		<h1>JOURNEY</h1>
+		<section>
+			<h2>Project journey</h2>
+		</section>
+	</main>
+	<script type="module">
+		import { initSidebarTransitions } from './script.js';
+		initSidebarTransitions();
+	</script>
+</body>
+</html>

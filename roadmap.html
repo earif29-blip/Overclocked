@@ -10,15 +10,15 @@
       overflow-x: clip;
     }
     .hover-zone:hover ~ .sidebar, .sidebar:hover {
-      transform: translateX(150px);
+      transform: translateX(170px);
     }
     .sidebar:hover ~ .mainstuff {
-      transform: translateX(150px);
+      transform: translateX(170px);
     }
     .sidebar {
       position: fixed;
       top: 0;
-      left: -150px;
+      left: -170px;
       width: 200px;
       height: 100vh;
       padding: 20px;
@@ -54,6 +54,12 @@
     #sidebar-roadmap {
       top: 116px;
     }
+    #sidebar-journey {
+      top: 164px;
+    }
+    #sidebar-reflection {
+      top: 212px;
+    }
     .mainstuff {
       overflow-x: hidden;
       color: white;
@@ -67,6 +73,17 @@
       font-weight: 400;
       font-style: normal;
       font-size: 80px;
+      position: relative;
+      top: 48px;
+      overflow-x: hidden;
+    }
+    .mainstuff h2 {
+      color: white;
+      text-align: center;
+      font-family: 'Press Start 2P';
+      font-weight: 400;
+      font-style: normal;
+      font-size: 48px;
       position: relative;
       top: 48px;
       overflow-x: hidden;
@@ -125,13 +142,15 @@
     <a href="index.html" class="sidebar-text"><p>home</p></a>
     <a href="about.html" id="sidebar-about"><p>about me</p></a>
     <a href="roadmap.html" id="sidebar-roadmap"><p>roadmap</p></a>
+    <a href="journey.html" id="sidebar-journey"><p>journey</p></a>
+    <a href="reflection.html" id="sidebar-reflection"><p>reflection</p></a>
   </nav>
   <div class="slide"></div>
   <div class="triangle"></div>
   <div class="triangle2"></div>
   <main class="mainstuff">
     <h1>ROADMAP</h1>
-    <p>This is the roadmap for the project.</p>
+    <h2>Success criteria</h2>
   </main>
   <script type="module">
     import { initSidebarTransitions } from './script.js';
