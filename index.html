@@ -1,5 +1,5 @@
 <html>
-<head
+<head>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -16,36 +16,40 @@
   overflow-x: clip !important;
 }
 .hover-zone:hover ~ .sidebar, .sidebar:hover{
-    left: 0;
+    transform: translateX(150px);
 }
 .sidebar:hover ~ .mainstuff{
-        margin-left: 150
-    }
-    .sidebar:hover .sidebar-text {
-        left: 0 ;
-    }
-.sidebar:hover #sidebar-about {
-        left: 0 ;
+        transform: translateX(150px);
     }
 
 .sidebar-text {
-    position: fixed;
+    position: absolute;
+    left: 0;
     background-color: transparent;
-    left: -150;
     width: 196px;
-    transition: background-color 0.3s ease, left 0.3s ease;
+    transition: background-color 0.3s ease;
 }
 #sidebar-about{
-    position: fixed;
+    position: absolute;
     background-color: transparent;
-    left: -150;
+    left: 0;
     width: 196px;
-    transition: background-color 0.3s ease, left 0.3s ease;
+    transition: background-color 0.3s ease;
+}
+#sidebar-roadmap{
+    position: absolute;
+    background-color: transparent;
+    left: 0;
+    width: 196px;
+    transition: background-color 0.3s ease;
 }
 .sidebar-text p {
     padding-left: 20px;
 }
 #sidebar-about .sidebar-about p{
+    padding-left: 20px;
+}
+#sidebar-roadmap .sidebar-roadmap p{
     padding-left: 20px;
 }
 
@@ -59,8 +63,8 @@
       border-right: 4px solid rgb(255, 255, 255);
       padding: 20px;
       box-sizing: border-box;
-      transition: left 0.3s ease; /* Smooth slide animation */
-      z-index: 4;
+      transition: transform 0.3s ease; /* Smooth slide animation */
+      z-index: 20000;
       font-family: 'Press Start 2P';
       color: white
     }
@@ -71,25 +75,34 @@
 #sidebar-about:hover {
     background-color: #585858;
 }
+#sidebar-roadmap:hover {
+    background-color: #585858;
+}
 
     }
     .mainstuff {
-        overflow: hidden;
+        overflow-x: hidden;
         color: white;
         height: 90vh;
-        transition: margin-left 0.3s ease;
+        transition: transform 0.3s ease;
     }
     .sidebar-text {
-        position:fixed;
-        top: 20;
+        position:absolute;
+        top: 20px;
         z-index: 6;
-        transition: background-color 0.3s ease, left 0.3s ease;
+        transition: background-color 0.3s ease;
     }
     #sidebar-about{
-        position:fixed;
-        top: 68;
+        position:absolute;
+        top: 68px;
         z-index: 5;
-        transition: background-color 0.3s ease, left 0.3s ease;
+        transition: background-color 0.3s ease;
+    }
+    #sidebar-roadmap{
+        position:absolute;
+        top: 116px;
+        z-index: 4;
+        transition: background-color 0.3s ease;
     }
     .slide {
         background-color: orangered;
@@ -129,12 +142,19 @@
 <body>
     <div class = hover-zone></div>
     <div class = sidebar>
+    <a href="index.html" style="color: white; display: inline-block">
     <div class = sidebar-text>
     <p> home </p>
     </div>
+    </a>
     <a href="about.html" style="color: white; display: inline-block" id = "sidebar-about">
     <div class = sidebar-about>
         <p> about me</p> 
+    </div>
+    </a>
+    <a href="roadmap.html" style="color: white; display: inline-block" id = "sidebar-roadmap">
+    <div class = sidebar-roadmap>
+        <p> roadmap</p>
     </div>
     </a>
 </div>
@@ -146,8 +166,8 @@
 <p style="color: white; text-align: left; font-family: 'monospace'; font-style: normal; font-size: 36px; position: relative; top: 20px; left: 72px; overflow-x: hidden;"> Ehaan Arif's passion project.</p>
 </div>
 <script type="module">
-    import { initAboutLink } from './script.js';
-    initAboutLink();
+    import { initSidebarTransitions } from './script.js';
+    initSidebarTransitions();
 </script>
 </body>
 </html>

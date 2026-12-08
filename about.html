@@ -1,5 +1,5 @@
 <html>
-<head
+<head>
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
@@ -16,36 +16,40 @@
   overflow-x: clip !important;
 }
 .hover-zone:hover ~ .sidebar, .sidebar:hover{
-    left: 0;
+    transform: translateX(150px);
 }
 .sidebar:hover ~ .mainstuff{
-        margin-left: 150
-    }
-    .sidebar:hover .sidebar-text {
-        left: 0 ;
-    }
-.sidebar:hover #sidebar-about {
-        left: 0 ;
+        transform: translateX(150px);
     }
 
 .sidebar-text {
-    position: fixed;
+    position: absolute;
+    left: 0;
     background-color: #171717;
-    left: -150;
     width: 196px;
-    transition: background-color 0.3vffs ease, left 0.3s ease;
+    transition: background-color 0.3s ease;
 }
 #sidebar-about{
-    position: fixed;
+    position: absolute;
     background-color: transparent;
-    left: -150;
+    left: 0;
     width: 196px;
-    transition: background-color 0.3s ease, left 0.3s ease;
+    transition: background-color 0.3s ease;
+}
+#sidebar-roadmap{
+    position: absolute;
+    background-color: transparent;
+    left: 0;
+    width: 196px;
+    transition: background-color 0.3s ease;
 }
 .sidebar-text p {
     padding-left: 20px;
 }
 #sidebar-about .sidebar-about p{
+    padding-left: 20px;
+}
+#sidebar-roadmap .sidebar-roadmap p{
     padding-left: 20px;
 }
 
@@ -59,7 +63,7 @@
       border-right: 4px solid rgb(255, 255, 255);
       padding: 20px;
       box-sizing: border-box;
-      transition: left 0.3s ease; /* Smooth slide animation */
+      transition: transform 0.3s ease; /* Smooth slide animation */
       z-index: 20000;
       font-family: 'Press Start 2P';
       color: white
@@ -71,25 +75,79 @@
 #sidebar-about:hover {
     background-color: #585858;
 }
+#sidebar-roadmap:hover {
+    background-color: #585858;
+}
 
     }
     .mainstuff {
-        overflow: hidden;
+        overflow-x: hidden;
         color: white;
         height: 90vh;
-        transition: margin-left 0.3s ease;
+        transition: transform 0.3s ease;
+    }
+    .mainstuff p {
+        padding-left: 20px;
+        color: white;
+        text-align: left;
+        font-family: 'monospace';
+        font-style: normal;
+        font-size: 36px;
+        position: relative;
+        top: 20px;
+        left: 72px;
+        overflow-x: hidden;
+        padding-right: 80px;
+        
     }
     .sidebar-text {
-        position:fixed;
-        top: 20;
+        position:absolute;
+        top: 20px;
         z-index: 6;
-        transition: background-color 0.3s ease, left 0.3s ease;
+        transition: background-color 0.3s ease;
     }
     #sidebar-about{
-        position:fixed;
-        top: 68;
+        position:absolute;
+        top: 68px;
         z-index: 5;
-        transition: background-color 0.3s ease, left 0.3s ease;
+        transition: background-color 0.3s ease;
+    }
+    #sidebar-roadmap{
+        position:absolute;
+        top: 116px;
+        z-index: 4;
+        transition: background-color 0.3s ease;
+    }
+    .slide {
+        background-color: orangered;
+        position: fixed;
+        height: 150vh;
+        width: 100vw;
+        left: 0px;
+        bottom: -175vh;
+        z-index: 10;
+        transition: bottom 1s cubic-bezier(0.2, 0, 0.1, 1);
+    }
+    .triangle {
+        background-color: orangered;
+        width: 100vw;
+        height: 30vh;
+        clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        z-index: 11;
+        position: fixed;
+        bottom: -25vh;
+        transition: bottom 1s cubic-bezier(0.2, 0, 0.1, 1);
+    }
+    .triangle2 {
+        background-color: orange;
+        width: 36vw;
+        height: 150vh;
+        clip-path: polygon(50% 0%, 0% 50%, 0% 100%, 100% 100%, 100% 50%);
+        z-index: 11;
+        position: fixed;
+        bottom: -175vh;
+        left: 32vw;
+        transition: bottom 1s cubic-bezier(0.2, 0, 0.1, 1);
     }
   </style>
     <title>THEGMPROJECT</title>
@@ -97,18 +155,36 @@
 <body>
     <div class = hover-zone></div>
     <div class = sidebar>
+    <a href="index.html" style="color: white; display: inline-block">
     <div class = sidebar-text>
     <p> home </p>
     </div>
+    </a>
     <a href="about.html" style="color: white; display: inline-block" id = "sidebar-about">
     <div class = sidebar-about>
         <p> about me</p> 
     </div>
     </a>
+    <a href="roadmap.html" style="color: white; display: inline-block" id = "sidebar-roadmap">
+    <div class = sidebar-roadmap>
+        <p> roadmap</p>
+    </div>
+    </a>
 </div>
+<div class = slide></div>
+<div class = triangle></div>
+<div class = triangle2></div>
 <div class = mainstuff>
 <h1 style="color: white; text-align: center; font-family: 'Press Start 2P'; font-weight: 400; font-style: normal; font-size: 80px ; position: relative; top: 48px; overflow-x: hidden;" >ABOUT ME</h1>
-<p style="color: white; text-align: left; font-family: 'monospace'; font-style: normal; font-size: 36px; position: relative; top: 20px; left: 72px; overflow-x: hidden;"> Ehaan Arif's passion project.</p>
+<p> My name is Ehaan Muhammad Arif I am 15 year old, I was born in england and moved to Canada in 2024.
+</p>
+<h1 style="color: white; text-align: center; font-family: 'Press Start 2P'; font-weight: 400; font-style: normal; font-size: 80px ; position: relative; top: 48px; overflow-x: hidden;" >INTENTIONS</h1>  
+<p> I am a beginner programmer and I wanted to learn more about programming and make my own games and websites. I had tried making a game before and this passion project gave me a reason to carry on and finish it.
+    I chose this kind of platformer game because I grew up playing sonic the hedgehog, a game built on keeping your momentum in open stages. I wanted to emulate that feeling because it gives you the freedom to explore and the adrenaline of split second decisions
 </div>
+<script type="module">
+    import { initSidebarTransitions } from './script.js';
+    initSidebarTransitions();
+</script>
 </body>
 </html>
