@@ -10,21 +10,21 @@
       overflow-x: clip;
     }
     .hover-zone:hover ~ .sidebar, .sidebar:hover {
-      transform: translateX(170px);
+      transform: translateX(210px);
     }
     .sidebar:hover ~ .mainstuff {
-      transform: translateX(170px);
+      transform: translateX(210px);
     }
     .sidebar {
       position: fixed;
       top: 0;
-      left: -170px;
-      width: 200px;
+      left: -210px;
+      width: 250px;
       height: 100vh;
       padding: 20px;
       box-sizing: border-box;
       background-color: #171717;
-      border-right: 4px solid white;
+      border-right: 4px solid orangered;
       color: white;
       font-family: 'Press Start 2P';
       z-index: 20000;
@@ -33,7 +33,7 @@
     .sidebar a {
       position: absolute;
       left: 0;
-      width: 196px;
+      width: 246px;
       color: white;
       display: inline-block;
       text-decoration: none;
@@ -65,6 +65,10 @@
       color: white;
       height: 90vh;
       transition: transform 0.3s ease;
+    }
+    .fade-in {
+      opacity: 0;
+      transition: opacity 0.3s ease transform 0.3s ease;
     }
     .mainstuff h1 {
       color: white;

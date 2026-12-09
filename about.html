@@ -16,31 +16,31 @@
   overflow-x: clip !important;
 }
 .hover-zone:hover ~ .sidebar, .sidebar:hover{
-    transform: translateX(170px);
+    transform: translateX(210px);
 }
 .sidebar:hover ~ .mainstuff{
-        transform: translateX(170px);
+        transform: translateX(210px);
     }
 
 .sidebar-text {
     position: absolute;
     left: 0;
     background-color: #171717;
-    width: 196px;
+    width: 246px;
     transition: background-color 0.3s ease;
 }
 #sidebar-about{
     position: absolute;
     background-color: transparent;
     left: 0;
-    width: 196px;
+    width: 246px;
     transition: background-color 0.3s ease;
 }
 #sidebar-roadmap{
     position: absolute;
     background-color: transparent;
     left: 0;
-    width: 196px;
+    width: 246px;
     transition: background-color 0.3s ease;
 }
 #sidebar-journey,
@@ -48,7 +48,7 @@
     position: absolute;
     background-color: transparent;
     left: 0;
-    width: 196px;
+    width: 246px;
     transition: background-color 0.3s ease;
 }
 .sidebar-text p {
@@ -68,11 +68,11 @@
  .sidebar {
       position: fixed;
       top: 0;
-    left: -170px; /* Hidden off-screen */
-      width: 200px;
+    left: -210px; /* Hidden off-screen */
+      width: 250px;
       height: 100vh;
       background-color: #171717;
-      border-right: 4px solid rgb(255, 255, 255);
+      border-right: 4px solid orangered;
       padding: 20px;
       box-sizing: border-box;
       transition: transform 0.3s ease; /* Smooth slide animation */
@@ -117,6 +117,33 @@
         line-height: 1.5;
         
     }
+    @keyframes scrollFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mainstuff .fade-scroll {
+  animation: scrollFade linear both;
+  animation-timeline: view();
+  animation-range: entry 0% cover 35%;
+}
+.mainstuff h1, .mainstuff h2 {
+        color: white;
+        text-align: center;
+        font-family: 'Press Start 2P';
+        font-weight: 400;
+        position: relative;
+        top: 48px;
+        overflow-wrap: anywhere;
+    }
+    .mainstuff h1 { font-size: 64px; }
+    .mainstuff h2 { font-size: 48px; }
     .sidebar-text {
         position:absolute;
         top: 20px;
@@ -206,11 +233,11 @@
 <div class = triangle></div>
 <div class = triangle2></div>
 <div class = mainstuff>
-<h1 style="color: white; text-align: center; font-family: 'Press Start 2P'; font-weight: 400; font-style: normal; font-size: 80px ; position: relative; top: 48px; overflow-x: hidden;" >ABOUT ME</h1>
-<p> My name is Ehaan Muhammad Arif I am 15 year old, I was born in england and moved to Canada in 2024.
+<h1 class = "fade-scroll">ABOUT ME</h1>
+<p class = "fade-scroll"> My name is Ehaan Muhammad Arif I am 15 year old, I was born in england and moved to Canada in 2024.
 </p>
-<h1 style="color: white; text-align: center; font-family: 'Press Start 2P'; font-weight: 400; font-style: normal; font-size: 80px ; position: relative; top: 48px; overflow-x: hidden;" >INTENTIONS</h1>  
-<p> I am a beginner programmer and I wanted to learn more about programming and make my own games and websites. I had tried making a game before and this passion project gave me a reason to carry on and finish it.
+<h1 class = "fade-scroll">INTENTIONS</h1>  
+<p class = "fade-scroll"> I am a beginner programmer and I wanted to learn more about programming and make my own games and websites. I had tried making a game before and this passion project gave me a reason to carry on and finish it.
     I chose this kind of platformer game because I grew up playing sonic the hedgehog, a game built on keeping your momentum in open stages. I wanted to emulate that feeling because it gives you the freedom to explore and the adrenaline of split second decisions
 </div>
 <script type="module">
