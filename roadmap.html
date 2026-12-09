@@ -109,10 +109,10 @@
     .slide {
       background-color: orangered;
       position: fixed;
-      height: 150vh;
+      height: 300vh;
       width: 100vw;
       left: 0;
-      bottom: -175vh;
+      bottom: -325vh;
       z-index: 10;
       transition: bottom 1s cubic-bezier(0.2, 0, 0.1, 1);
     }
@@ -129,13 +129,20 @@
     .triangle2 {
       background-color: orange;
       width: 36vw;
-      height: 150vh;
+      height: 300vh;
       clip-path: polygon(50% 0%, 0% 50%, 0% 100%, 100% 100%, 100% 50%);
       z-index: 11;
       position: fixed;
-      bottom: -175vh;
+      bottom: -325vh;
       left: 32vw;
       transition: bottom 1s cubic-bezier(0.2, 0, 0.1, 1);
+    }
+    .box{
+      background-color: orangered;
+       color: white;
+        padding: 10px;
+         border-radius: 5px;
+          display: inline-block;
     }
   </style>
   <title>THEGMPROJECT</title>
@@ -155,6 +162,12 @@
   <main class="mainstuff">
     <h1>ROADMAP</h1>
     <h2>Success criteria</h2>
+    <p> I need to:</p>
+    <p class = "box"> Create 2 levels</p>
+    <br>
+    <p class = "box"> Finish bug testing <br> less than 2 bugs<br> and make sure all deaths are fair</p>
+    <br>
+    <p class = "box"> Finish art design</p>
   </main>
   <script type="module">
     import { initSidebarTransitions } from './script.js';
