@@ -7,6 +7,13 @@
     /* Changes the whole page background */
     html, body {
       background-color: rgb(0, 0, 0);
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+        url("assets/Free-Sky-with-Clouds-Background-Pixel-Art4-720x480.webp");
+      background-position: center;
+      background-size: cover, max(120vw, 180vh) auto;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
       
       .press-start-2p-regular {
   font-family: "Press Start 2P", system-ui;
@@ -173,7 +180,7 @@
     </a>
     <a href="about.html" style="color: white; display: inline-block" id = "sidebar-about">
     <div class = sidebar-about>
-        <p> about me</p> 
+        <p> about me</p>
     </div>
     </a>
     <a href="roadmap.html" style="color: white; display: inline-block" id = "sidebar-roadmap">
@@ -192,9 +199,8 @@
 <div class = triangle></div>
 <div class = triangle2></div>
 <div class = mainstuff>
-<h1 style="color: white; text-align: center; font-family: 'Press Start 2P'; font-weight: 400; font-style: normal; font-size: 80px ; position: relative; top: 48px; overflow-x: hidden;" >LIMITLESS</h1>
-<p style="color: white; text-align: center; font-family: 'monospace'; font-style: normal; font-size: 36px; position: relative; top: 20px; left: 72px; overflow-x: hidden;"> A 2d platformer</p>
-<p style="color: white; text-align: left; font-family: 'monospace'; font-style: normal; font-size: 36px; position: relative; top: 20px; left: 72px; overflow-x: hidden;"> Ehaan Arif's passion project.</p>
+<h1 style="color: white; text-align: center; font-family: 'Press Start 2P'; font-weight: 400; font-style: normal; font-size: 80px ; position: relative; top: 48px; overflow-x: hidden;" >OVERCLOCKED</h1>
+<p style="color: white; text-align: left; font-family: 'monospace'; font-style: normal; font-size: 36px; position: relative; top: 20px; left: 72px; overflow-x: hidden;"> Ehaan MuhammadArif's passion project.<br> <br> A 2d platformer where there is no speed limits.</p>
 </div>
 <script type="module">
     import { initSidebarTransitions } from './script.js';

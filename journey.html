@@ -105,6 +105,70 @@
 			.mainstuff h1 { font-size: 36px; }
 			.mainstuff h2 { font-size: 24px; }
 		}
+        .image {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 80px;
+            margin-left: 48px;
+            margin-right: 24px;
+            font-family: 'monospace';
+            font-size: 24px;
+        }
+        .txt-image {
+            display: flex;
+            flex: 1 1 280px;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            max-width: 360px;
+            padding: 16px;
+            box-sizing: border-box;
+            border: 2px solid orangered;
+            background-color: #171717;
+            text-align: center;
+        }
+        .final-image {
+            display: flex;
+            flex: 0 1 640px;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            max-width: 640px;
+            padding: 16px;
+            box-sizing: border-box;
+            border: 2px solid orangered;
+            background-color: #171717;
+            text-align: center;
+        }
+        .final-image video {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .txt-image img,
+        .txt-image video {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .txt-image p {
+            margin: 0;
+            line-height: 1.5;
+            flex-direction: column;
+        }
+        .row-break {
+            flex-basis: 100%;
+            height: 0;
+        }
+        @media (max-width: 600px) {
+            .image {
+                margin-left: 24px;
+            }
+        }
+
 	</style>
 	<title>Journey | THEGMPROJECT</title>
 </head>
@@ -122,9 +186,47 @@
 	<div class="triangle2"></div>
 	<main class="mainstuff">
 		<h1>JOURNEY</h1>
-		<section>
-			<h2>Project journey</h2>
-		</section>
+		<h2>Project journey</h2>
+            <div class="image">
+            <div class="txt-image">
+                <img src="assets/Screenshot 2026-10-23 at 4.15.17 PM.png" alt="First character design">
+                <p>First ever character design.</p>
+            </div>
+            <div class="txt-image">
+                <img src="assets/Screenshot 2026-12-09 at 10.23.19 PM.png" alt="Second character design">
+                <p>2nd character design.</p>
+            </div>
+            <div class="txt-image">
+                <img src="assets/CFC1BC98-0B0F-4420-BEA3-13E3529B5222_4_5005_c.jpeg" alt="Final character design">
+                <p>Final design.</p>
+            </div>
+            <div class="row-break" aria-hidden="true"></div>
+            <div class="txt-image">
+                <video width="320" height="240" controls>
+                    <source src="assets/Screen Recording 2026-10-22 at 9.17.28 PM.mp4" type="video/mp4">
+                </video>
+                <p>Version 1 <br>features:<br> -movement<br> -jumping<br> -collision & physics.</p>
+            </div>
+            <div class="txt-image">
+                <video width="320" height="240" controls>
+                    <source src="assets/Screen Recording 2026-10-23 at 4.01.25 PM.mp4" type="video/mp4">
+                </video>
+                <p>Version 2<br>changelog:<br> -dashing.</p>
+            </div>
+            <div class="txt-image">
+                <video width="320" height="240" controls>
+                    <source src="assets/Screen Recording 2026-12-09 at 9.32.40 PM.mp4" type="video/mp4">
+                </video>
+                <p>Version 3<br>changelog:<br> -improved graphics<br> -added a cool chaining feature.</p>
+            </div>
+            <div class="row-break" aria-hidden="true"></div>
+            <div class="final-image">
+                <video width="320" height="240" controls>
+                    <source src="assets/Screen Recording 2026-12-10 at 3.53.21 PM.mp4" type="video/mp4">
+                </video>
+                <p>Finished version<br>Changelog:<br> -final polish<br> -bug fixes<br> -character sprites changed.</p>
+            </div>
+        </div>
 	</main>
 	<script type="module">
 		import { initSidebarTransitions } from './script.js';
